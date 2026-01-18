@@ -247,10 +247,6 @@ void StaticThreadPool::worker(int id /* for division */){
                 std::cout << "Im sleep " << id << std::endl;
             }
             std::unique_lock<std::mutex> lock2(this->waitT_mtx);
-            // may be here is dead lock since 
-            // wakeUp.notify_all() send signal to main thread and
-            // other threads didnt have time to wake up and 
-            // isWorkDone can be again is false
             this->wakeAll.wait(lock2,[this]{return this->isWorkDone;});
         }
         if constexpr(Debug){
